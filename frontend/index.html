@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Votación</title>
+</head>
+<body>
+
+<header>
+    🗳 Sistema de Votación
+    <!-- 🔥 Botón del Tablero Público agregado aquí -->
+    <a href="bulletin.html" class="btn" style="float:right; margin-right:20px;">
+        Tablero público
+    </a>
+</header>
+
+<h2 class="page-title">PÁGINA DE VOTACIÓN</h2>
+
+<div class="container">
+    <div class="card">
+
+        <p>Responda la siguiente pregunta:</p>
+
+        <h3>¿Quién es su candidato favorito?</h3>
+
+        <div class="option">
+            <input type="radio" name="candidato" value="Alice"> Alice
+        </div>
+
+        <div class="option">
+            <input type="radio" name="candidato" value="Bob"> Bob
+        </div>
+
+        <div class="option">
+            <input type="radio" name="candidato" value="Charlie"> Charlie
+        </div>
+
+        <!-- 🔥 ID corregido para que funcione con app.js -->
+        <button class="btn" id="btnEnviar">Enviar voto</button>
+
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

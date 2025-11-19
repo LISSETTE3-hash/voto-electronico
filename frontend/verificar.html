@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Verificar voto</title>
+</head>
+<body>
+
+<header>🗳 Sistema de Votación</header>
+
+<h2 class="page-title">VERIFICAR SU VOTO</h2>
+
+<div class="container">
+
+    <div class="receipt-box">
+
+        <div class="receipt-title">Cómo verificar su voto</div>
+
+        <div class="receipt-item"><b>ID de elección:</b> 39</div>
+        <div class="receipt-item"><b>ID de pregunta:</b> 1</div>
+        <div class="receipt-item"><b>ID de boleta:</b> <span id="ballotId"></span></div>
+        <div class="receipt-item"><b>Estado:</b> <span id="estado"></span></div>
+
+        <div class="receipt-item"><b>Código de confirmación:</b></div>
+        <div class="code-box" id="codeBox"></div>
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+
+<!-- 🔥 Redirección automática al inicio después de 5 segundos -->
+<script>
+    setTimeout(() => {
+        window.location.href = "index.html";
+    }, 5000); // 5000 ms = 5 segundos
+</script>
+
+</body>
+</html>

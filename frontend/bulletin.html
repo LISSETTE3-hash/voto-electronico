@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tablero Público de Auditoría</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .entry {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        .title {
+            font-size: 20px;
+            color: #3f51b5;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .code-box {
+            font-family: monospace;
+            background: #f2f2f2;
+            padding: 12px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<header>🗳 Sistema de Votación</header>
+<h2 class="page-title">TABLERO PÚBLICO DE AUDITORÍA</h2>
+
+<div class="container" id="content">
+    <p>Cargando votos públicos...</p>
+</div>
+
+<script>
+async function cargarTablero() {
+    try {
+        const res = await fetch("http://localhost:4000/api/bulletin");
+        const data = await res.json();
+
+        const cont = document.getElementById("content");
+        cont.innerHTML = "";
+
+        // 🔥 Validación correcta
+        if (!data.bulletin || data.bulletin.length === 0) {
+            cont.innerHTML = "<p>No existen votos registrados aún.</p>";
+            return;
+        }
+
+        // 🔥 Mostrar cada voto en el tablero
+        data.bulletin.forEach(v => {
+            const div = document.createElement("div");
+            div.className = "entry";
+
+            div.innerHTML = `
+                <div class="title">Cómo verificar su voto</div>
+
+                <p><b>ID de elección:</b> ${v.electionId}</p>
+                <p><b>ID de pregunta:</b> ${v.questionId}</p>
+                <p><b>ID de boleta:</b> ${v.ballotId}</p>
+                <p><b>Estado:</b> ${v.status}</p>
+
+                <p><b>Código de confirmación:</b></p>
+                <div class="code-box">${v.confirmationCode}</div>
+
+                ${v.candidate ? `<p><b>Candidato revelado:</b> ${v.candidate}</p>` : ""}
+            `;
+
+            cont.appendChild(div);
+        });
+
+    } catch (error) {
+        console.error(error);
+        document.getElementById("content").innerHTML =
+            "<p>Error al cargar el tablero.</p>";
+    }
+}
+
+cargarTablero();
+setInterval(cargarTablero, 3000);
+</script>
+
+</body>
+</html>

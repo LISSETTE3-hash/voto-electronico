@@ -1,0 +1,110 @@
+body {
+    background: #f4f4f9;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+header {
+    background: #0d1333;
+    padding: 12px;
+    color: white;
+    text-align: center;
+    font-size: 18px;
+}
+
+.page-title {
+    text-align: center;
+    margin: 20px 0;
+    color: #3f51b5;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.option {
+    margin: 10px 0;
+}
+
+label {
+    font-size: 18px;
+}
+
+.btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    background: #3f51b5;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.btn:hover {
+    background: #2c3a92;
+}
+
+.btn-secondary {
+    background: #e53935;
+}
+
+.btn-secondary:hover {
+    background: #aa1e1c;
+}
+
+.status-box {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 18px;
+    border-radius: 8px;
+}
+
+.status-confirm {
+    background: #c8f7dc;
+    color: #0a5725;
+}
+
+.status-cancel {
+    background: #ffe0b2;
+    color: #7c3e03;
+}
+
+.receipt-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.receipt-title {
+    color: #3f51b5;
+    font-weight: bold;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.receipt-item {
+    margin-bottom: 10px;
+}
+
+.code-box {
+    font-family: monospace;
+    font-size: 16px;
+    background: #f1f1f1;
+    padding: 10px;
+    border-radius: 8px;
+}
